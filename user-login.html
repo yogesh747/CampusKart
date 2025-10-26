@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login CampusKart</title>
+
+    <!-- All Links -->
+    <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./assets/css/aos.css">
+    <link rel="stylesheet" href="./assets/css/line-awesome.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body data-bs-spy="scroll" data-bs-target=".navbar">
+
+    <!--Nav Bar-->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container flex-lg-column">
+            <a class="navbar-brand mx-lg-auto mb-lg-4" href="#">
+                <span class="h3 fw-bold d-block d-lg-none">CampusKart</span>
+                <img src="./assets/images/LOGOCAMP.png" class="d-none d-lg-block rounded-circle">
+            </a>
+        </div>
+    </nav>
+    <!--//Nav Bar-->
+
+    <!--Content Wrapper-->
+    <div id="content-wrapper">
+
+        <!--LOGIN USER-->
+        <section id="login-user" class="full-height px-lg-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 pb-4" data-aos="fade-up" data-aos-duration="700">
+                        <h6 class="text-brand text-center">LOGIN</h6>
+                        <h1 class="text-center">Already Have An Account</h1>
+                    </div>
+
+                    <div class="col-lg-8" data-aos="fade-up" data-aos-duration="700" data-aos-delay="300">
+                        <form class="row g-lg-3 gy-3" onsubmit="return validateLogin()">
+
+                            <div class="form-group col-12">
+                                <p>ENTER YOUR COLLEGE EMAIL</p>
+                                <input type="email" id="email" class="form-control" placeholder="Example@vpkbiet.org" required>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <p>ENTER YOUR PASSWORD</p>
+                                <input type="password" id="password" class="form-control" placeholder="Password" required>
+                            </div>
+
+                            <div class="form-group col-12 d-grid">
+                                <button type="submit" class="btn btn-brand">LOGIN</button>
+                            </div>
+
+                            <div class="text-center">
+                                <p class="text-center">Don't Have An Account?</p>
+                                <a href="./user-signup.html">Sign-Up Here</a>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--//LOGIN-->
+
+        <!-- USER PROFILE (hidden initially) -->
+        <section id="user-profile" class="full-height px-lg-5" style="display: none;">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center" data-aos="fade-up" data-aos-duration="700">
+                        <h6 class="text-brand">WELCOME</h6>
+                        <h1 id="profileName"></h1>
+                        <p id="profileEmail"></p>
+                        <button class="btn btn-danger" onclick="logout()">LOGOUT</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-5 px-lg-5">
+            <div class="container">
+                <div class="row gy-4 justify-content-center">
+                    <div class="col-auto">
+                        <p class="social-icons">
+                            <a href=""><i class="lab la-twitter"></i></a>
+                            <a href=""><i class="lab la-instagram"></i></a>
+                            <a href=""><i class="lab la-github"></i></a>
+                            <a href=""><i class="lab la-linkedin"></i></a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- //FOOTER -->
+
+    </div>
+    <!--//Content Wrapper-->
+
+    <script src="./assets/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/js/aos.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        AOS.init();
+
+       function validateLogin() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (!email.endsWith("@vpkbiet.org")) {
+        alert("Please enter your official college email (@vpkbiet.org).");
+        return false;
+    }
+
+    // Get registered users from localStorage
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // Find user
+    const user = users.find(u => u.email === email && u.password === password);
+    if (!user) {
+        alert("Invalid credentials or user not registered. Please signup first.");
+        return false;
+    }
+
+    // Store logged-in user info
+    localStorage.setItem("loggedInUser", JSON.stringify(user));
+
+    // Redirect to index.html
+    window.location.href = "index.html";
+    return false; // Prevent form submission
+}
+
+    </script>
+
+<script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="d8ihYLlBUVjnOG9W9y73f";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+
+</body>
+</html>

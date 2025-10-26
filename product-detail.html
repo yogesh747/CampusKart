@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusKart - Product Detail</title>
+
+  <!-- Animation Link -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <!-- All Links -->
+  <link rel="stylesheet" href="./assets/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="./assets/css/aos.css" />
+  <link rel="stylesheet" href="./assets/css/line-awesome.min.css" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+
+  <style>
+    /* Product Detail Page Styles */
+    #productDetail {
+      padding-top: 100px;
+      padding-bottom: 50px;
+    }
+
+    #productDetail .row {
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    #productDetail img {
+      width: 100%;
+      max-width: 450px;
+      height: auto;
+      border-radius: 15px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    #productDetail .col-lg-6 {
+      flex: 1;
+    }
+
+    #productDetail h2,
+    #productDetail h4,
+    #productDetail p {
+      word-wrap: break-word;
+    }
+
+    .recommended-section {
+      margin-top: 50px;
+    }
+
+    .recommended-section h3 {
+      margin-bottom: 30px;
+    }
+
+    /* Recommended cards same as marketplace */
+    .recommended-card .card-custom-image {
+      overflow: hidden;
+    }
+
+    .recommended-card .card-custom-image img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      transition: all 0.4s ease;
+    }
+
+    .recommended-card .card-custom:hover .card-custom-image img {
+      transform: scale(1.1);
+    }
+
+    .recommended-card .card-custom-content {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .recommended-card .card-custom-content h4,
+    .recommended-card .card-custom-content h5 {
+      min-height: 3em;
+    }
+
+    .recommended-card .card-custom-content button {
+      margin-top: auto;
+    }
+
+    /* Footer social icons centered */
+    footer .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    /* Force 3 cards per row on large screens, 2 on medium, 1 on small */
+    #recommendedGrid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    #recommendedGrid > .recommended-card {
+      flex: 1 0 100%;
+      max-width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      #recommendedGrid > .recommended-card {
+        flex: 1 0 48%;
+        max-width: 48%;
+      }
+    }
+
+    @media (min-width: 992px) {
+      #recommendedGrid > .recommended-card {
+        flex: 1 0 31%;
+        max-width: 31%;
+      }
+    }
+
+    /* Responsive main product */
+    @media (max-width: 767px) {
+      #productDetail .row {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #productDetail .col-lg-6 {
+        max-width: 100%;
+      }
+
+      #productDetail .d-flex.flex-wrap.gap-2 {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      #productDetail .d-flex.flex-wrap.gap-2 .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target=".navbar">
+  <!--Nav Bar-->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container flex-lg-column">
+      <a class="navbar-brand mx-lg-auto mb-lg-4" href="#">
+        <span class="h3 fw-bold d-block d-lg-none">CampusKart</span>
+        <img src="./assets/images/LOGOCAMP.png" class="d-none d-lg-block rounded-circle" />
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto flex-lg-column text-lg-center" id="navbarItems">
+          <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#market">Market Place</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+          <li class="nav-item" id="loginNav">
+            <a class="nav-link" href="./user-login.html">Login/Register</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!--//Nav Bar-->
+
+  <div id="content-wrapper">
+    <!-- Product Detail Section -->
+    <section id="productDetail" class="px-lg-5">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <!-- Product Image -->
+          <div class="col-lg-6" data-aos="fade-right">
+            <img id="productImage" src="" alt="Product Image">
+          </div>
+
+          <!-- Product Details -->
+          <div class="col-lg-6" data-aos="fade-left">
+            <h2 id="productName" class="mb-3"></h2>
+            <h4 id="productPrice" class="text-brand mb-3"></h4>
+            <p id="productDesc" class="mb-4"></p>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <button class="btn btn-brand" onclick="contactSeller()">Contact Seller</button>
+              <button class="btn btn-secondary" onclick="backToMarketplace()">Back to Marketplace</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommended Products -->
+        <div class="recommended-section" data-aos="fade-up">
+          <h3>Recommended for You</h3>
+          <div id="recommendedGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 px-lg-5">
+      <div class="container">
+        <div class="row gy-4 justify-content-center">
+          <div class="col-auto">
+            <p class="social-icons">
+              <a href=""><i class="lab la-twitter"></i></a>
+              <a href=""><i class="lab la-instagram"></i></a>
+              <a href=""><i class="lab la-github"></i></a>
+              <a href=""><i class="lab la-linkedin"></i></a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./assets/js/bootstrap.bundle.min.js"></script>
+  <script src="./assets/js/aos.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    AOS.init({ duration: 1000, easing: "ease-in-out", once: true });
+
+    window.onload = function () {
+      const user = JSON.parse(localStorage.getItem("loggedInUser"));
+      const navbar = document.getElementById("navbarItems");
+      const loginNav = document.getElementById("loginNav");
+
+      if (user) {
+        loginNav.style.display = "none";
+        const profileItem = document.createElement("li");
+        profileItem.classList.add("nav-item", "d-flex", "align-items-center");
+        profileItem.innerHTML = `
+          <span class="nav-link">Hello, ${user.name}</span>
+          <a class="nav-link btn btn-danger ms-2 text-white" href="#" onclick="logout()">Logout</a>`;
+        navbar.appendChild(profileItem);
+      }
+
+      loadProduct();
+      loadRecommended();
+    };
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "user-login.html";
+    }
+
+    function backToMarketplace() {
+      window.location.href = "index.html#market";
+    }
+
+    function loadProduct() {
+      const products = JSON.parse(localStorage.getItem("products")) || [];
+      const index = localStorage.getItem("selectedProduct");
+      if (!index || !products[index]) return;
+
+      const product = products[index];
+      document.getElementById("productImage").src = product.image;
+      document.getElementById("productName").innerText = product.title;
+      document.getElementById("productPrice").innerText = `₹${product.price}`;
+      document.getElementById("productDesc").innerText = product.desc;
+      document.getElementById("productImage").alt = product.title;
+    }
+
+    function loadRecommended() {
+      const products = JSON.parse(localStorage.getItem("products")) || [];
+      const index = parseInt(localStorage.getItem("selectedProduct"));
+      const recommendedGrid = document.getElementById("recommendedGrid");
+      recommendedGrid.innerHTML = "";
+
+      if (!products[index]) return;
+
+      const currentProduct = products[index];
+      const keywords = currentProduct.title.toLowerCase().split(" ");
+      const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+      // Filter recommended products
+      let recommendedProducts = products.filter((p, i) => {
+        if (i === index) return false;
+        if (user && p.email === user.email) return false;
+        const text = (p.title + " " + p.desc).toLowerCase();
+        const matches = keywords.filter(k => text.includes(k)).length;
+        p.matchCount = matches; // store match count for sorting
+        return matches > 0;
+      });
+
+      // Sort by relevance (number of keyword matches)
+      recommendedProducts.sort((a, b) => b.matchCount - a.matchCount);
+
+      if (recommendedProducts.length === 0) {
+        recommendedGrid.innerHTML = '<p class="text-center">No recommendations available.</p>';
+        return;
+      }
+
+      recommendedProducts.forEach(p => {
+        const card = document.createElement("div");
+        card.classList.add("recommended-card");
+        card.setAttribute("data-aos", "fade-up");
+        card.innerHTML = `
+          <div class="card-custom rounded-3 bg-base shadow-effect w-100 d-flex flex-column">
+            <div class="card-custom-image rounded-3">
+              <img src="${p.image}" alt="${p.title}">
+            </div>
+            <div class="card-custom-content p-4 d-flex flex-column">
+              <h4 class="product-name mb-2">${p.title}</h4>
+              <p class="mb-3">₹${p.price}</p>
+              <button class="btn btn-brand mt-auto w-100" onclick="viewRecommended(${products.indexOf(p)})">View Product</button>
+            </div>
+          </div>`;
+        recommendedGrid.appendChild(card);
+      });
+    }
+
+    function viewRecommended(index) {
+      localStorage.setItem("selectedProduct", index);
+      location.reload();
+    }
+
+    function contactSeller() {
+      const products = JSON.parse(localStorage.getItem("products")) || [];
+      const index = localStorage.getItem("selectedProduct");
+      const product = products[index];
+
+      const user = JSON.parse(localStorage.getItem("loggedInUser"));
+      if (!user) {
+        alert("Please log in to contact the seller.");
+        return;
+      }
+      if (user.email === product.email) {
+        alert("You cannot contact yourself for your own product.");
+        return;
+      }
+
+      const confirmSend = confirm(`Do you want to contact ${product.email} about "${product.title}"?`);
+      if (confirmSend) {
+        const subject = encodeURIComponent(`Interested in your item: ${product.title}`);
+        const body = encodeURIComponent(`Hi, I am interested in buying your item.\n\nBuyer Name: ${user.name}\nBuyer Email: ${user.email}`);
+        window.location.href = `mailto:${encodeURIComponent(product.email)}?subject=${subject}&body=${body}`;
+      }
+    }
+  </script>
+
+<script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="d8ihYLlBUVjnOG9W9y73f";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+
+</body>
+</html>

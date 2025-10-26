@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Signup CampusKart</title>
+
+    <!-- All Links -->
+    <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./assets/css/aos.css">
+    <link rel="stylesheet" href="./assets/css/line-awesome.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body data-bs-spy="scroll" data-bs-target=".navbar">
+
+    <!--Nav Bar-->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container flex-lg-column">
+            <a class="navbar-brand mx-lg-auto mb-lg-4" href="#">
+                <span class="h3 fw-bold d-block d-lg-none">CampusKart</span>
+                <img src="./assets/images/LOGOCAMP.png" class="d-none d-lg-block rounded-circle">
+            </a>
+        </div>
+    </nav>
+    <!--//Nav Bar-->
+
+    <!--Content Wrapper-->
+    <div id="content-wrapper">
+
+        <!--SIGNUP USER-->
+        <section id="signup-user" class="full-height px-lg-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 pb-4" data-aos="fade-up" data-aos-duration="700">
+                        <h6 class="text-brand text-center">SIGN UP</h6>
+                        <h1 class="text-center">Create Your Account</h1>
+                    </div>
+
+                    <div class="col-lg-8" data-aos="fade-up" data-aos-duration="700" data-aos-delay="300">
+                        <form class="row g-lg-3 gy-3" onsubmit="return validateSignup()">
+
+                            <div class="form-group col-12">
+                                <p>ENTER YOUR NAME</p>
+                                <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <p>ENTER YOUR COLLEGE EMAIL</p>
+                                <input type="email" id="email" class="form-control" placeholder="Example@vpkbiet.org" required>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <p>CREATE PASSWORD</p>
+                                <input type="password" id="password" class="form-control" placeholder="Password" required>
+                            </div>
+
+                            <div class="form-group col-12 d-grid">
+                                <button type="submit" class="btn btn-brand">SIGN UP</button>
+                            </div>
+
+                            <div class="text-center">
+                                <p class="text-center">Already Have An Account?</p>
+                                <a href="./user-login.html">Login Here</a>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--//SIGNUP-->
+
+        <!-- FOOTER -->
+        <footer class="py-5 px-lg-5">
+            <div class="container">
+                <div class="row gy-4 justify-content-center">
+                    <div class="col-auto">
+                        <p class="social-icons">
+                            <a href=""><i class="lab la-twitter"></i></a>
+                            <a href=""><i class="lab la-instagram"></i></a>
+                            <a href=""><i class="lab la-github"></i></a>
+                            <a href=""><i class="lab la-linkedin"></i></a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- //FOOTER -->
+
+    </div>
+    <!--//Content Wrapper-->
+
+    <script src="./assets/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/js/aos.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        AOS.init();
+
+        function validateSignup() {
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            if (!email.endsWith("@vpkbiet.org")) {
+                alert("Please enter your official college email (@vpkbiet.org).");
+                return false;
+            }
+
+            // Get existing users from localStorage
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            // Check if email is already registered
+            const existingUser = users.find(user => user.email === email);
+            if (existingUser) {
+                alert("This email is already registered. Please login.");
+                window.location.href = "./user-login.html";
+                return false;
+            }
+
+            // Add new user
+            users.push({ name, email, password });
+            localStorage.setItem("users", JSON.stringify(users));
+
+            alert("Account created successfully! Please login.");
+            window.location.href = "./user-login.html";
+            return false;
+        }
+    </script>
+
+<script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="d8ihYLlBUVjnOG9W9y73f";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+
+</body>
+</html>

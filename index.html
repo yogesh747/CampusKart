@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusKart</title>
+
+  <!-- Animation Link -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <!-- All Links -->
+  <link rel="stylesheet" href="./assets/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="./assets/css/aos.css" />
+  <link rel="stylesheet" href="./assets/css/line-awesome.min.css" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+
+<body data-bs-spy="scroll" data-bs-target=".navbar">
+  <!--Nav Bar-->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container flex-lg-column">
+      <a class="navbar-brand mx-lg-auto mb-lg-4" href="#">
+        <span class="h3 fw-bold d-block d-lg-none">CampusKart</span>
+        <img src="./assets/images/LOGOCAMP.png" class="d-none d-lg-block rounded-circle" />
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto flex-lg-column text-lg-center" id="navbarItems">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#market">Market Place</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item" id="loginNav">
+            <a class="nav-link" href="./user-login.html">Login/Register</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!--//Nav Bar-->
+
+  <!--Content Wrapper-->
+  <div id="content-wrapper">
+    <!--HOME-->
+    <section id="home" class="full-height px-lg-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8" data-aos="fade-up" data-aos-duration="1000">
+            <h1 class="display-4 fw-bold">
+              WELCOME TO <span class="text-brand">CAMPUSKART</span><br />VPKBIET'S ONLINE CAMPUS STORE
+            </h1>
+            <p class="lead mt-2 mb-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+              Your go-to platform for easy, affordable, and student-friendly shopping. Buy, sell, and discover everything
+              you need for campus life — all in one place!
+            </p>
+            <div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+              <a href="#contact" class="btn btn-brand me-3">Contact Us!!</a>
+              <a href="#" class="link-custom">Call: +91 93256 25426</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--MARKETPLACE-->
+    <section id="market" class="full-height px-lg-5">
+      <div class="container">
+        <div class="row pb-4" data-aos="fade-down" data-aos-duration="1000">
+          <div class="col-lg-8">
+            <h6 class="text-brand">MARKET PLACE</h6>
+            <h1>Just Listed on CampusKart</h1>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="row mb-4" data-aos="fade-up" data-aos-duration="1000">
+          <div class="col-lg-6">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search products by name..."
+              onkeyup="filterProducts()" />
+          </div>
+        </div>
+
+        <!-- Marketplace Grid -->
+        <div class="row gy-4 mb-5" id="marketGrid"></div>
+
+        <!-- User's Posted Items -->
+        <h3 class="text-center mb-3" data-aos="fade-up" data-aos-duration="1000">
+          Your Posted Items
+        </h3>
+        <div class="row gy-4 mb-5" id="userItemsGrid"></div>
+
+        <!-- Add Item Form -->
+        <div class="row justify-content-center custom-top-margin" data-aos="fade-up" data-aos-duration="1000">
+          <div class="col-lg-6 col-md-8">
+            <h3 class="mb-3 text-center">Post an Item</h3>
+            <form id="itemForm" enctype="multipart/form-data">
+              <input type="text" class="form-control mb-3" id="itemTitle" placeholder="Item Title" required />
+              <textarea class="form-control mb-3" id="itemDesc" placeholder="Item Description" required></textarea>
+              <input type="number" class="form-control mb-3" id="itemPrice" placeholder="Price" required />
+              <input type="email" class="form-control mb-3" id="itemEmail" placeholder="Your College Email" required />
+              <input type="file" class="form-control mb-3" id="itemImage" accept="image/*" required />
+              <button type="submit" class="btn btn-brand w-100">Post Item</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--ABOUT-->
+    <section id="about" class="full-height px-lg-5">
+      <div class="container">
+        <div class="row pb-4" data-aos="fade-down" data-aos-duration="1000">
+          <div class="col-lg-8">
+            <h6 class="text-brand">ABOUT</h6>
+            <h1>CampusKart</h1>
+          </div>
+        </div>
+        <div class="row gy-5">
+          <div class="col-lg-6">
+            <h3 class="mb-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+              Explore and Shop
+            </h3>
+            <div class="row gy-4">
+              <div class="col-12" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+                <div class="bg-base p-4 rounded-3 shadow-effect">
+                  <h5>Wide Range of Campus Essentials</h5>
+                  <p class="text-brand mb-2">
+                    Discover everything you need for student life — from books and stationery to gadgets, notes, and
+                    merchandise. One stop for all campus needs!
+                  </p>
+                </div>
+              </div>
+              <div class="col-12" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="900">
+                <div class="bg-base p-4 rounded-3 shadow-effect">
+                  <h5>Trusted Student Sellers</h5>
+                  <p class="text-brand mb-2">
+                    Connect with verified students and sellers who provide quality products at affordable prices, making
+                    campus trade safe and reliable.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <h3 class="mb-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+              Buy, Sell & Connect
+            </h3>
+            <div class="row gy-4">
+              <div class="col-12 mb-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+                <div class="bg-base p-4 rounded-3 shadow-effect">
+                  <h5>Easy & Secure Transactions</h5>
+                  <p class="text-brand mb-2">
+                    Whether you’re buying notes, selling a gadget, or swapping books, our platform ensures a smooth,
+                    safe, and student-friendly experience.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="900">
+              <div class="bg-base p-4 rounded-3 shadow-effect">
+                <h5>Campus Community</h5>
+                <p class="text-brand mb-2">
+                  Join a thriving student marketplace where you can connect, share, and support each other — saving money
+                  and building a stronger campus community.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--CONTACT-->
+    <section id="contact" class="full-height px-lg-5">
+      <div class="container">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-8 pb-4" data-aos="fade-up" data-aos-duration="1000">
+            <h6 class="text-brand">CONTACT</h6>
+            <h1>Having Problem With Website?</h1>
+          </div>
+          <div class="col-lg-8" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+            <form action="#" class="row g-lg-3 gy-3">
+              <div class="form-group col-md-6">
+                <input type="text" class="form-control" placeholder="Enter Your Name" />
+              </div>
+              <div class="form-group col-md-6">
+                <input type="email" class="form-control" placeholder="Enter Your Email" />
+              </div>
+              <div class="form-group col-12">
+                <input type="text" class="form-control" placeholder="Enter Subject" />
+              </div>
+              <div class="form-group col-12">
+                <textarea rows="4" class="form-control" placeholder="Enter Your Message"></textarea>
+              </div>
+              <div class="form-group col-12 d-grid">
+                <button class="btn btn-brand" type="submit">Contact me</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--FOOTER-->
+    <footer class="py-5 px-lg-5">
+      <div class="container">
+        <div class="row gy-4 justify-content-center">
+          <div class="col-auto">
+            <p class="social-icons">
+              <a href=""><i class="lab la-twitter"></i></a>
+              <a href=""><i class="lab la-instagram"></i></a>
+              <a href=""><i class="lab la-github"></i></a>
+              <a href=""><i class="lab la-linkedin"></i></a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./assets/js/bootstrap.bundle.min.js"></script>
+  <script src="./assets/js/aos.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    AOS.init({ duration: 1000, easing: "ease-in-out", once: true });
+
+    window.onload = function () {
+      const user = JSON.parse(localStorage.getItem("loggedInUser"));
+      const navbar = document.getElementById("navbarItems");
+      const loginNav = document.getElementById("loginNav");
+
+      if (user) {
+        loginNav.style.display = "none";
+        const profileItem = document.createElement("li");
+        profileItem.classList.add("nav-item", "d-flex", "align-items-center");
+        profileItem.innerHTML = `
+          <span class="nav-link">Hello, ${user.name}</span>
+          <a class="nav-link btn btn-danger ms-2 text-white" href="#" onclick="logout()">Logout</a>`;
+        navbar.appendChild(profileItem);
+        document.getElementById("itemEmail").value = user.email;
+      }
+
+      loadProducts();
+    };
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "user-login.html";
+    }
+
+    // Save item form
+    document.getElementById("itemForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const title = document.getElementById("itemTitle").value;
+      const desc = document.getElementById("itemDesc").value;
+      const price = document.getElementById("itemPrice").value;
+      const email = document.getElementById("itemEmail").value;
+      const imageInput = document.getElementById("itemImage");
+
+      const reader = new FileReader();
+      reader.onload = function () {
+        const products = JSON.parse(localStorage.getItem("products")) || [];
+        products.push({ title, desc, price, email, image: reader.result });
+        localStorage.setItem("products", JSON.stringify(products));
+        loadProducts();
+        document.getElementById("itemForm").reset();
+      };
+      reader.readAsDataURL(imageInput.files[0]);
+    });
+
+    // Load Products
+    function loadProducts() {
+      const products = JSON.parse(localStorage.getItem("products")) || [];
+      const user = JSON.parse(localStorage.getItem("loggedInUser"));
+      const userGrid = document.getElementById("userItemsGrid");
+      const marketGrid = document.getElementById("marketGrid");
+
+      userGrid.innerHTML = "";
+      marketGrid.innerHTML = "";
+
+      products.forEach((p, index) => {
+        const cardHTML = `
+          <div class="col-md-6 col-lg-4 product-card d-flex" data-aos="fade-up">
+            <div class="card-custom rounded-3 bg-base shadow-effect w-100">
+              <div class="card-custom-image rounded-3">
+                <img class="rounded-3" src="${p.image}" alt="${p.title}">
+              </div>
+              <div class="card-custom-content p-4">
+                <h4 class="product-name">${p.title}</h4>
+                <p>₹${p.price}</p>
+                <button class="btn btn-danger w-100 mt-2" onclick="deleteItem(${index})">Delete</button>
+              </div>
+            </div>
+          </div>`;
+
+        if (user && p.email === user.email) {
+          userGrid.innerHTML += cardHTML;
+        } else {
+          const marketCard = document.createElement("div");
+          marketCard.classList.add("col-md-6", "col-lg-4", "product-card", "d-flex");
+          marketCard.setAttribute("data-aos", "fade-up");
+          marketCard.innerHTML = `
+            <div class="card-custom rounded-3 bg-base shadow-effect w-100">
+              <div class="card-custom-image rounded-3">
+                <img class="rounded-3" src="${p.image}" alt="${p.title}">
+              </div>
+              <div class="card-custom-content p-4">
+                <h4 class="product-name">${p.title}</h4>
+                <p>₹${p.price}</p>
+                <button class="btn btn-brand w-100" onclick="viewProduct(${index})">View Product</button>
+              </div>
+            </div>`;
+          marketGrid.appendChild(marketCard);
+        }
+      });
+    }
+
+    function viewProduct(index) {
+      localStorage.setItem("selectedProduct", index);
+      window.location.href = "product-detail.html";
+    }
+
+    // Delete Item
+    function deleteItem(index) {
+      const products = JSON.parse(localStorage.getItem("products")) || [];
+      products.splice(index, 1);
+      localStorage.setItem("products", JSON.stringify(products));
+      loadProducts();
+    }
+
+    // Search Filter
+    function filterProducts() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const marketGrid = document.getElementById("marketGrid");
+      const products = JSON.parse(localStorage.getItem("products")) || [];
+      const user = JSON.parse(localStorage.getItem("loggedInUser"));
+      marketGrid.innerHTML = "";
+
+      products.forEach((p, index) => {
+        if (user && p.email === user.email) return;
+        if (p.title.toLowerCase().includes(input)) {
+          const card = document.createElement("div");
+          card.classList.add("col-md-6", "col-lg-4", "product-card", "d-flex");
+          card.setAttribute("data-aos", "fade-up");
+          card.innerHTML = `
+            <div class="card-custom rounded-3 bg-base shadow-effect w-100">
+              <div class="card-custom-image rounded-3">
+                <img class="rounded-3" src="${p.image}" alt="${p.title}">
+              </div>
+              <div class="card-custom-content p-4">
+                <h4 class="product-name">${p.title}</h4>
+                <p>₹${p.price}</p>
+                <button class="btn btn-brand w-100" onclick="viewProduct(${index})">View Product</button>
+              </div>
+            </div>`;
+          marketGrid.appendChild(card);
+        }
+      });
+
+      if (marketGrid.innerHTML === "")
+        marketGrid.innerHTML =
+          '<div class="col-12 text-center mt-3"><p>No products found matching your search.</p></div>';
+    }
+  </script>
+
+<script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="d8ihYLlBUVjnOG9W9y73f";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+
+</body>
+</html>
